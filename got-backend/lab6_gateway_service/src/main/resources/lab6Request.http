@@ -1,0 +1,110 @@
+### HOUSE REQUESTS
+
+### Create a new House
+POST http://localhost:8080/api/houses
+Content-Type: application/json
+
+{
+  "name": "Stark"
+}
+
+###
+### Create another House
+POST http://localhost:8080/api/houses
+Content-Type: application/json
+
+{
+  "name": "Lannister"
+}
+
+###
+### Get all Houses (collection read)
+GET http://localhost:8080/api/houses
+
+###
+### Get single House by ID
+GET http://localhost:8080/api/houses/141bdc04-5a4c-46bd-a43e-ead113c653a6
+
+###
+### Get non-existing House
+GET http://localhost:8080/api/houses/00000000-0000-0000-0000-000000000000
+
+###
+### Update House name
+PUT http://localhost:8080/api/houses/d5ab83a2-6948-40e0-9a99-0fd89e92276b
+Content-Type: application/json
+
+{
+  "name": "Stark of Winterfell"
+}
+
+###
+### Delete House
+DELETE http://localhost:8080/api/houses/bc49ba85-5720-457d-9c75-2544b3e1522f
+
+
+### PERSON REQUESTS
+
+### Create Person in existing House
+POST http://localhost:8080/api/categories/d5ab83a2-6948-40e0-9a99-0fd89e92276b/people
+Content-Type: application/json
+
+{
+  "name": "Arya",
+  "age": 11
+}
+
+###
+### Create another Person in the same House
+POST http://localhost:8080/api/categories/141bdc04-5a4c-46bd-a43e-ead113c653a6/people
+Content-Type: application/json
+
+{
+  "name": "Sansa",
+  "age": 14
+}
+
+###
+### Try to add Person to non-existing House
+POST http://localhost:8080/api/categories/00000000-0000-0000-0000-000000000000/people
+Content-Type: application/json
+
+{
+  "name": "Ghost",
+  "age": 5
+}
+
+###
+### Get all People
+GET http://localhost:8080/api/people
+
+###
+### Get single Person by ID
+GET http://localhost:8080/api/people/73bffcad-0ac0-40b0-b7d3-d7e6f389649f
+
+###
+### Get People by House
+GET http://localhost:8080/api/categories/141bdc04-5a4c-46bd-a43e-ead113c653a6/people
+
+###
+### Get People by non-existing House
+GET http://localhost:8080/api/categories/00000000-0000-0000-0000-000000000000/people
+
+###
+### Get People by empty House
+#first add Lannisters back
+GET http://localhost:8080/api/categories/ecaac630-a08e-4d1f-acff-e5cdc52ebcb9/people
+
+###
+### Update Person
+PUT http://localhost:8080/api/people/73bffcad-0ac0-40b0-b7d3-d7e6f389649f
+Content-Type: application/json
+
+{
+  "name": "Arya",
+  "age": 12
+}
+
+###
+### Delete Person
+DELETE http://localhost:8080/api/people/73bffcad-0ac0-40b0-b7d3-d7e6f389649f
