@@ -40,7 +40,7 @@ Content-Type: application/json
 
 ###
 ### Delete House
-DELETE http://localhost:8080/api/houses/bc49ba85-5720-457d-9c75-2544b3e1522f
+DELETE http://localhost:8080/api/houses/7ef78a5a-2caf-48ea-b6e4-32eeb2f95da4
 
 
 ### PERSON REQUESTS

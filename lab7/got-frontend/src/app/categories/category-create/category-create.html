@@ -1,0 +1,10 @@
+<h2>Add Category</h2>
+
+<form (ngSubmit)="onSubmit()">
+  <label>
+    Category name:
+    <input type="text" [(ngModel)]="categoryName" name="name" required />
+  </label>
+
+  <button type="submit">Save</button>
+</form>
